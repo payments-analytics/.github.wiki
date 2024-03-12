@@ -162,7 +162,7 @@ Analisar a base ativa e a receita gerada
 ``` sql
   SELECT
     DATE_TRUNC(reference_month, MONTH) AS month,
-    SUM(active_clients) AS active_clients
+    SUM(active_clients) AS active_clients,
     SUM(net_revenue) AS revenue_net
   FROM `dataplatform-prd.payments_analytics.boleto_tiered_monthly_results`
   WHERE reference_month >= '2023-01-01' AND reference_month <= '2024-12-31' 
