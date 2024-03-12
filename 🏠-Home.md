@@ -13,3 +13,5 @@ A missão do nosso repositório é centralizar todas as queries de análise de r
   - 🗓 Queries agendadas do Dataset `payments_analytics` no BigQuery.
 - **[pay-gestao-scripts](https://github.com/payments-analytics/pay-gestao-scripts)**
   - :scroll: Scripts para o dia a dia do time.
+
+## [🎯 Dataset Payments Analytics](https://github.com/payments-analytics/.github/wiki/%F0%9F%93%88-Dataset-Payments-Analytics)
