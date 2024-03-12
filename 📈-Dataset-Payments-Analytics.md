@@ -25,7 +25,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
       <ul style="list-style-type: none; padding-left: 0;">
           <li><a href="#-estrutura-da-tabela">🛢️ Estrutura da Tabela</a></li>
           <li><a href="#-exemplos-de-uso">👩🏻‍💻 Exemplos de Uso</a></li>
-          <li><a href="#-fontes-utilizadas">🗃️ Fontes Utilizadas</a></li>
+          <li><a href="#-fontes-utilizadas"> 🗃️ Fontes Utilizadas</a></li>
       </ul>
     </td>
   </tr>
