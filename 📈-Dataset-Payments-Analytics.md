@@ -156,7 +156,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 |`migrated_accounts`| Quantidade total das contas que continuam transacionando (account_id)|
 |`migrated_gmv`| Volume total do gmv das contas que transacionam todo mês|
 |`reactivated_accounts`| Quantidade total das contas que passaram por um periodo de churn e voltaram a transacionar (account_id)|
-|`migrated_gmv`| Volume total do gmv das contas reativadas|
+|`reactivated_gmv`| Volume total do gmv das contas reativadas|
 ### Exemplos de Uso
 Analisar a base ativa e a receita gerada
 ``` sql
