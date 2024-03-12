@@ -24,7 +24,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
     <td style="background-color: #ffffff">
       <ul style="list-style-type: none; padding-left: 0;">
         <li><a href="#estrutura-da-tabela">🛢️ Estrutura da Tabela</a></li>
-        <li>👩🏻‍💻 Exemplos de Uso</li>
+        <li>👩🏻‍💻 href="#Exemplos-de-Uso">🛢️ 👩🏻‍💻 Exemplos de Uso</a></li>
         <li>🗃️ Fontes Utilizadas</li>
       </ul>
     </td>
@@ -60,5 +60,20 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 |`Van_Stone` | GMV de Van |
 |`GMV_Total`|`TPV_Total+ Gtw_exStone_Pagarme_SMB + Gtw_exStone_Pagarme_KA + Pix_Pagarme_SMB + Pix_Pagarme_KA + Pix_POS_Ton + Pix_POS_Stone + Boleto_PSP_SMB + Boleto_PSP_KA + Boleto_Gtw_SMB + Boleto_Gtw_KA + Boleto_Stone + Van_stone` |
 
+### 👩🏻‍💻 Exemplos de Uso
 
+### 🗃️ Fontes Utilizadas
 
+1. `dataplatform-treated-prod.cross_company.payments_cards__tpv`
+1. `dataplatform-treated-prod.digital_core.fct_tpv`
+1. `dataplatform-treated-prod.digital_core.dim_payment_method`
+1. `dataplatform-treated-prod.digital_core.dim_service`
+1. `dataplatform-treated-prod.digital_core.dim_affiliation`
+1. `dataplatform-treated-prod.stonedw_legacy.dim_affiliation`
+1. `dataplatform-treated-prod.digital_core.dim_processor`
+1. `dataplatform-treated-prod.stonedw_legacy.dim_sales_structure`
+1. `dataplatform-prd.budget_facastone.db_tiered_topline_stone_monthly`
+1. `dataplatform-prd.payments_analytics.payment_link_stone_monthly_results`
+1. `dataplatform-treated-prod.cross_company.payments_pix__gmv`
+1. `dataplatform-prd.payments_analytics.boleto_monthly_results`
+1. `dataplatform-treated-prod.digital_core.fct_gateway_boleto_volume`
