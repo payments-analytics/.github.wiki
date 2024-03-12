@@ -22,16 +22,18 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
   <tr>
     <td style="background-color: #cccccc">Índice</td>
     <td style="background-color: #ffffff">
-      <ul style="list-style-type: none; padding-left: 0;">
-          <li><a href="#estrutura-da-tabela">🛢️ Estrutura da Tabela</a></li>
-          <li><a href="#exemplos-de-uso">👩🏻‍💻 Exemplos de Uso</a></li>
-          <li><a href="#fontes-utilizadas">🗃️ Fontes Utilizadas</a></li>
+      <ul>
+        <li><a href="#estrutura-da-tabela">Estrutura da Tabela</a></li>
+        <li><a href="#exemplos-de-uso">Exemplos de Uso</a></li>
+        <li><a href="#fontes-utilizadas">Fontes Utilizadas</a></li>
       </ul>
     </td>
   </tr>
 </table>
 
-### 🛢️ Estrutura da Tabela 
+
+
+### Estrutura da Tabela
 |Coluna | Descrição|
 |-----------|----------|
 |`TPV_Pagarme_SMB`| Volume total de transações, excluindo cancelamentos e chargebacks do canal "PAGARME - SMB"|
@@ -59,9 +61,9 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 |`Van_Stone` | GMV de Van |
 |`GMV_Total`|`TPV_Total+ Gtw_exStone_Pagarme_SMB + Gtw_exStone_Pagarme_KA + Pix_Pagarme_SMB + Pix_Pagarme_KA + Pix_POS_Ton + Pix_POS_Stone + Boleto_PSP_SMB + Boleto_PSP_KA + Boleto_Gtw_SMB + Boleto_Gtw_KA + Boleto_Stone + Van_stone` |
 
-### 👩🏻‍💻 Exemplos de Uso
+### Exemplos de Uso
 
-### 🗃️ Fontes Utilizadas 
+### Fontes Utilizadas
 1. `dataplatform-treated-prod.cross_company.payments_cards__tpv`
 1. `dataplatform-treated-prod.digital_core.fct_tpv`
 1. `dataplatform-treated-prod.digital_core.dim_payment_method`
