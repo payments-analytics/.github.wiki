@@ -104,3 +104,70 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 
 ### Fontes Utilizadas
 •
+
+##  🚀 Novos Produtos
+### Boleto
+<table>
+  <tr>
+    <td style="background-color: #cccccc">Nome da Tabela</td>
+    <td style="background-color:#ffffff"><code>boleto_tiered_monthly_results</code></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Horário de Atualização</td>
+    <td style="background-color: #ffffff">15:56</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Descrição da Tabela</td>
+    <td style="background-color: #ffffff">Resultado do crescimento da base, engajamento transacional e receita por tier e mês</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Link Query</td>
+    <td style="background-color: #ffffff"><a
+    href="pay-gestao-negocio-scheduled-queries/boleto/boleto_tiered_monthly_results.sql">Query</a></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Índice</td>
+    <td style="background-color: #ffffff">
+      <ul>
+        <li><a href="#estrutura-da-tabela">🛢Estrutura da Tabela</a></li>
+        <li><a href="#exemplos-de-uso">👨‍💻Exemplos de Uso</a></li>
+        <li><a href="#fontes-utilizadas">📁Fontes Utilizadas</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### Estrutura da Tabela
+|Coluna | Descrição|
+|-----------|----------|
+|`gmv`| Volume total do resultado|
+|`transactions`| Volume total de transações|
+|`issued_boleto`| Volume total de boletos emitidos|
+|`charged_boleto`| Volume total de boleto cobrado|
+|`gross_revenue`|Volume total de receita bruta|
+|`net_revenue`| Volume total receita liquida (descontando imposto)|
+|`active_clients`| Quantidade total de clientes ativos (document)|
+|`active_accounts`| Quantidade total de contas ativas (account_id)|
+|`issued_active_account`| Quantidade total de faturas emitidas referentes a contas ativas|
+|`new_active_accounts`| Quantidade total de novas contas ativas (account_id)|
+|`new_active_gmv`| Volume total do gmv das novas contas ativas|
+|`churn_accounts`| Quantidade total de contas que não transacionaram (account_id)|
+|`churned_gmv`| Volume total do gmv das contas churn|
+|`migrated_accounts`| Quantidade total das contas que continuam transacionando (account_id)|
+|`migrated_gmv`| Volume total do gmv das contas que transacionam todo mês|
+|`reactivated_accounts`| Quantidade total das contas que passaram por um periodo de churn e voltaram a transacionar (account_id)|
+|`migrated_gmv`| Volume total do gmv das contas reativadas|
+### Exemplos de Uso
+Analisar a base ativa e a receita gerada
+``` sql
+  SELECT
+    DATE_TRUNC(reference_month, MONTH) AS month,
+    SUM(active_clients) AS active_clients
+    SUM(net_revenue) AS revenue_net
+  FROM `dataplatform-prd.payments_analytics.boleto_tiered_monthly_results`
+  WHERE reference_month >= '2023-01-01' AND reference_month <= '2024-12-31' 
+  GROUP BY 1
+  ORDER BY 1
+```
+### Fontes Utilizadas
+1. `dataplatform-prd.banking_analytics.banking_kpis` 
