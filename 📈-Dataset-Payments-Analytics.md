@@ -1,4 +1,3 @@
-# 🎯 Dataset Payments Analytics 
 Scripts SQL que são executados diariamente para criar e atualizar as tabelas mais importantes do conjunto de dados `payments_analytics`.
 
 ##  💰 GMV
