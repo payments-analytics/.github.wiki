@@ -23,7 +23,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
     <td style="background-color: #cccccc">Índice</td>
     <td style="background-color: #ffffff">
       <ul style="list-style-type: none; padding-left: 0;">
-        <li>🛢️ Estrutura da Tabela</li>
+        <li><a href="#estrutura-da-tabela">🛢️ Estrutura da Tabela</a></li>
         <li>👩🏻‍💻 Exemplos de Uso</li>
         <li>🗃️ Fontes Utilizadas</li>
       </ul>
@@ -35,10 +35,30 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 
 |Coluna | Descrição|
 |-----------|----------|
-|TPV | Volume total de transações retirando os cancelamentos e chargebacks da Pagarme SMB |`TPV_Pagarme_SMB`
-| `payments_gmv_monthly_results`| 21:00 | [Query](./consultas_agendadas/gmv/payments_gmv_monthly_results.sql) | GMV por mês| • Boleto Stone <br> • Boleto PSP SMB e KA <br> • Boleto GTW SMB e KA <br> • TPV Pagarme SMB e KA <br> • Pix Pagarme SMB e KA  <br> • Gtw exStone Pagarme SMB	e Pagarme KA  <br> • TPV PP, Ton, Stone, Link Stone, Link Ton, Tap Ton e Total <br> • Pix Pagarme SMB e KA <br> • Pix POS Ton e Stone <br> • GMV Total <br> • Van_Stone|
-
-
+|`TPV_Pagarme_SMB`| Volume total de transações, excluindo cancelamentos e chargebacks do canal "PAGARME - SMB"|
+|`TPV_Pagarme_KA`| Volume total de transações, excluindo cancelamentos e chargebacks dos canais "(PAGARME - GRANDES CONTAS ou PAGARME - PARCEIROS)"|
+|`TPV_PP`| Volume total de transações, excluindo cancelamentos e chargebacks do subcanal "Partner Program|
+|`TPV_Ton`| Volume total de transações, excluindo cancelamentos e chargebacks da marca Ton|
+|`TPV_Tap_Ton`|Volume total de transações, excluindo cancelamentos e chargebacks, da marca Ton cujo método de captura é "Tap Ton"|
+|`TPV_Link_Ton`| Volume total de transações, excluindo cancelamentos e chargebacks, da marca Ton cujo método de captura é "Link"|
+|`TPV_Stone`| Volume total de transações, excluindo cancelamentos e chargebacks da marca Stone|
+|`TPV_Link_Stone`| Volume total de transações, excluindo cancelamentos e chargebacks, da marca Stone cujo método de captura é "Link"|
+|`TPV_Total`| `TPV_Pagarme_SMB + TPV_Pagarme_KA + TPV_Ton+TPV_Stone + TPV_PP`|
+|`Boleto_PSP_SMB`| Net TPV do canal '**PAGARME - SMB**', cujo método de pagamento é boleto e o produto é diferente de GATEWAY|
+|`Boleto_PSP_KA`| Net TPV dos canais '**('PAGARME - GRANDES CONTAS' ou 'PAGARME - PARCEIROS')**', cujo método de pagamento é boleto e é diferente de GATEWAY|
+|`Boleto_Gtw_SMB`| Net TPV do canal '**PAGARME - SMB**', cujo método de pagamento é boleto e o produto é GATEWAY  |
+|`Boleto_PSP_KA`| Net TPV dos canais '**('PAGARME - GRANDES CONTAS' ou 'PAGARME - PARCEIROS')**', cujo método de pagamento é boleto e o produto é GATEWAY|
+|`Boleto_Stone`| GMV boleto banking Stone  |
+|`Pix_Pagarme_SMB` |Net TPV do canal '**PAGARME - SMB**', cujo método de pagamento é pix|
+|`Pix_Pagarme_KA`| Net TPV dos canais '**('PAGARME - GRANDES CONTAS' ou 'PAGARME - PARCEIROS')**', cujo método de pagamento é pix|
+|`Pix_POS_Ton`| Valor total das transações que entraram do pix via QR Code dinâmico gerado no POS Ton | 
+|`Pix_POS_Stone`| Valor total das transações que entraram do pix via QR Code dinâmico gerado no POS Stone| 
+|`Gtw_Pagarme_SMB`| Net TPV do canal '**PAGARME - SMB**', cujo método de pagamento é cartão de credito ou débito e o produto é GATEWAY|
+|`Gtw_Pagarme_KA`| Net TPV dos canais '**('PAGARME - GRANDES CONTAS' ou 'PAGARME - PARCEIROS')**', cujo método de pagamento é cartão de credito ou débito e o produto é GATEWAY|
+|`Gtw_exStone_Pagarme_SMB`| Net TPV do canal '**PAGARME - SMB**', cujo método de pagamento é cartão de credito ou débito, o produto é GATEWAY e adquirente não é "**STONE**"|
+|`Gtw_exStone_Pagarme_KA`| Net TPV dos canais '**('PAGARME - GRANDES CONTAS' ou 'PAGARME - PARCEIROS')**', cujo método de pagamento é cartão de credito ou débito, o produto é GATEWAY e adquirente não é "**STONE**"|
+|`Van_Stone` | GMV de Van |
+|`GMV_Total`|`TPV_Total+ Gtw_exStone_Pagarme_SMB + Gtw_exStone_Pagarme_KA + Pix_Pagarme_SMB + Pix_Pagarme_KA + Pix_POS_Ton + Pix_POS_Stone + Boleto_PSP_SMB + Boleto_PSP_KA + Boleto_Gtw_SMB + Boleto_Gtw_KA + Boleto_Stone + Van_stone` |
 
 
 
