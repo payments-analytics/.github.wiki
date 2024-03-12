@@ -23,9 +23,9 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
     <td style="background-color: #cccccc">Índice</td>
     <td style="background-color: #ffffff">
       <ul style="list-style-type: none; padding-left: 0;">
-        <li><a href="#estrutura-da-tabela">🛢️ Estrutura da Tabela</a></li>
-        <li><a href="#Exemplos-de-Uso">👩🏻‍💻 Exemplos de Uso</a></li>
-        <li><a href="Fontes-Utilizadas">🗃️ Fontes Utilizadas</a></li>
+          <li><a href="#estrutura-da-tabela">🛢️ Estrutura da Tabela</a></li>
+          <li><a href="#Exemplos-de-Uso">👩🏻‍💻 Exemplos de Uso</a></li>
+          <li><a href="#Fontes-Utilizadas">🗃️ Fontes Utilizadas</a></li>
       </ul>
     </td>
   </tr>
