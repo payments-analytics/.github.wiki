@@ -31,6 +31,32 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
   </tr>
 </table>
 
+<table>
+  <tr>
+    <td style="background-color: #cccccc">Nome da Tabela</td>
+    <td style="background-color: #ffffff"><code>payments_gmv_monthly_results</code></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Horário de Atualização</td>
+    <td style="background-color: #ffffff">21:00</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Descrição da Tabela</td>
+    <td style="background-color: #ffffff">Resultado do GMV referente aos principais produtos por mês</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Link para Query</td>
+    <td style="background-color: #ffffff"><a href="./consultas_agendadas/gmv/payments_gmv_monthly_results.sql">Query</a></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Índice</td>
+    <td style="background-color: #ffffff">
+      <a href="#estrutura-da-tabela">🛢Estrutura da Tabela</a><br>
+      <a href="#exemplos-de-uso">👨‍💻Exemplos de Uso</a><br>
+      <a href="#fontes-utilizadas">📁Fontes Utilizadas</a>
+    </td>
+  </tr>
+</table>
 
 
 🛢Estrutura da Tabela
