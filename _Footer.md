@@ -1,1 +1,0 @@
-![2024  Stone co  (1)](https://github.com/payments-analytics/.github/assets/154369193/4b69b806-c561-4350-ab23-c986803a48d8)
