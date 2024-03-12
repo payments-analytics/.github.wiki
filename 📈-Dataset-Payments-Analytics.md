@@ -32,7 +32,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
   </tr>
 </table>
 
-### 🛢️ Estrutura da Tabela
+### 🛢️ Estrutura da Tabela {#-estrutura-da-tabela}
 |Coluna | Descrição|
 |-----------|----------|
 |`TPV_Pagarme_SMB`| Volume total de transações, excluindo cancelamentos e chargebacks do canal "PAGARME - SMB"|
@@ -62,7 +62,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 
 ### 👩🏻‍💻 Exemplos de Uso
 
-### 🗃️ Fontes Utilizadas
+### 🗃️ Fontes Utilizadas {#-fontes-utilizadas}
 1. `dataplatform-treated-prod.cross_company.payments_cards__tpv`
 1. `dataplatform-treated-prod.digital_core.fct_tpv`
 1. `dataplatform-treated-prod.digital_core.dim_payment_method`
