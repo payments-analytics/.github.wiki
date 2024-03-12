@@ -33,7 +33,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 
 
 
-### 🛢Estrutura da Tabela
+🛢Estrutura da Tabela
 |Coluna | Descrição|
 |-----------|----------|
 |`TPV_Pagarme_SMB`| Volume total de transações, excluindo cancelamentos e chargebacks do canal "PAGARME - SMB"|
@@ -61,9 +61,9 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 |`Van_Stone` | GMV de Van |
 |`GMV_Total`|`TPV_Total+ Gtw_exStone_Pagarme_SMB + Gtw_exStone_Pagarme_KA + Pix_Pagarme_SMB + Pix_Pagarme_KA + Pix_POS_Ton + Pix_POS_Stone + Boleto_PSP_SMB + Boleto_PSP_KA + Boleto_Gtw_SMB + Boleto_Gtw_KA + Boleto_Stone + Van_stone` |
 
-### 👨‍💻Exemplos de Uso
+👨‍💻Exemplos de Uso
 
-### 📁Fontes Utilizadas
+📁Fontes Utilizadas
 1. `dataplatform-treated-prod.cross_company.payments_cards__tpv`
 1. `dataplatform-treated-prod.digital_core.fct_tpv`
 1. `dataplatform-treated-prod.digital_core.dim_payment_method`
