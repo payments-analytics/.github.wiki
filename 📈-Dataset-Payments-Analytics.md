@@ -75,3 +75,33 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 1. `dataplatform-treated-prod.cross_company.payments_pix__gmv`
 1. `dataplatform-prd.payments_analytics.boleto_monthly_results`
 1. `dataplatform-treated-prod.digital_core.fct_gateway_boleto_volume`
+
+## 💳 TPV
+<table>
+  <tr>
+    <td style="background-color: #cccccc">Nome da Tabela</td>
+    <td style="background-color: #ffffff"><code>payments_tpv_tier_segmento</code></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Horário de Atualização</td>
+    <td style="background-color: #ffffff">21:00</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Descrição da Tabela</td>
+    <td style="background-color: #ffffff">Resultado do TPV por Segmento e Marca</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Link para Query</td>
+    <td style="background-color: #ffffff"><a href="./consultas_agendadas/gmv/payments_gmv_monthly_results.sql">Query</a></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Índice</td>
+    <td style="background-color: #ffffff">
+      <ul>
+        <li><a href="#estrutura-da-tabela">🛢Estrutura da Tabela</a></li>
+        <li><a href="#exemplos-de-uso">👨‍💻Exemplos de Uso</a></li>
+        <li><a href="#fontes-utilizadas">📁Fontes Utilizadas</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
