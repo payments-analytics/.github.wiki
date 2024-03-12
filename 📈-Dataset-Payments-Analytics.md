@@ -63,7 +63,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 
 ### 👨‍💻Exemplos de Uso
 
-### 🗂️Fontes Utilizadas
+### 🛢️Fontes Utilizadas
 1. `dataplatform-treated-prod.cross_company.payments_cards__tpv`
 1. `dataplatform-treated-prod.digital_core.fct_tpv`
 1. `dataplatform-treated-prod.digital_core.dim_payment_method`
