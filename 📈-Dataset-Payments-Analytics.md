@@ -15,7 +15,7 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
     <td style="background-color: #ffffff">Resultado do GMV referente aos principais produtos por mês</td>
   </tr>
   <tr>
-    <td style="background-color: #cccccc">Link para Query</td>
+    <td style="background-color: #cccccc">Link Query</td>
     <td style="background-color: #ffffff"><a href="./consultas_agendadas/gmv/payments_gmv_monthly_results.sql">Query</a></td>
   </tr>
   <tr>
@@ -76,31 +76,31 @@ Scripts SQL que são executados diariamente para criar e atualizar as tabelas ma
 1. `dataplatform-treated-prod.digital_core.fct_gateway_boleto_volume`
 
 ## 💳 TPV
-<table>
-  <tr>
-    <td style="background-color: #cccccc">Nome da Tabela</td>
-    <td style="background-color: #ffffff"><code>payments_tpv_tier_segmento</code></td>
-  </tr>
-  <tr>
-    <td style="background-color: #cccccc">Horário de Atualização</td>
-    <td style="background-color: #ffffff">21:00</td>
-  </tr>
-  <tr>
-    <td style="background-color: #cccccc">Descrição da Tabela</td>
-    <td style="background-color: #ffffff">Resultado do TPV por Segmento e Marca</td>
-  </tr>
-  <tr>
-    <td style="background-color: #cccccc">Link para Query</td>
-    <td style="background-color: #ffffff"><a href="./consultas_agendadas/gmv/payments_gmv_monthly_results.sql">Query</a></td>
-  </tr>
-  <tr>
-    <td style="background-color: #cccccc">Índice</td>
-    <td style="background-color: #ffffff">
-      <ul>
-        <li><a href="#estrutura-da-tabela">🛢Estrutura da Tabela</a></li>
-        <li><a href="#exemplos-de-uso">👨‍💻Exemplos de Uso</a></li>
-        <li><a href="#fontes-utilizadas">📁Fontes Utilizadas</a></li>
-      </ul>
-    </td>
-  </tr>
-</table>
+|Nome da Tabela|Horário de Atualização|Descrição da Tabela|Link Query|Índice|
+|-|-|-|-|-|
+|`payments_tpv_tier_segmento`|22:00|TPV por Tier e Marca|[Query]()|•[🛢Estrutura da Tabela](#estrutura-da-tabela) <br> •[👨‍💻Exemplos de Uso](#exemplos-de-uso) <br> • [📁Fontes](#fontes-utilizadas)|
+|`parcelamento_stone`|21:00|TPV Stone por Parcelamento|[Query]()|•[🛢Estrutura da Tabela](#estrutura-da-tabela) <br> •[👨‍💻Exemplos de Uso](#exemplos-de-uso) <br> • [📁Fontes](#fontes-utilizadas)|
+
+### Estrutura da Tabela
+
+`payments_tpv_tier_segmento`
+|Coluna | Descrição|
+|----|-----------|
+|`mes`| Mês referência (sempre representado pelo primeiro dia do mês)|
+|`Indicador`|Indicadores GMV ou TPV|
+|`Operacao`|Marca Stone, Ton ou Pagarme|
+|`Segmento`|SMB, Micro, Key Accounts, Only Banking, Digital Natives, Partner Program e Outros|
+|`GMV`|Valor númerico para o TPV ou GMV|
+
+
+`parcelamento_stone`
+|Coluna | Descrição|
+|----|-----------|
+|`month_ref`|Mês referência (sempre representado pelo primeiro dia do mês)|
+|`installment_name`|• Debito<br> • Outros<br> • Credito a vista<br> • Credito lojista 2-6<br> • Credito lojista 7-12<br> • Credito lojista > 12|
+
+
+### Exemplos de Uso
+
+### Fontes Utilizadas
+•
