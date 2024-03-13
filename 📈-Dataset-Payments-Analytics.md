@@ -250,3 +250,77 @@ Analisar a base ativa e a receita gerada
 5. `dataplatform-treated-prod.client_segmentation.db_tier_stone_ton` 
 6. `dataplatform-prd.fin_controllership.vw_invoice`
 7. `dataplatform-treated-prod.stonedwv0__dbo.fact_rav` 
+
+### Link
+<table>
+  <tr>
+    <td style="background-color: #cccccc">Nome da Tabela</td>
+    <td style="background-color:#ffffff"><code>payment_link_ton_tiered_monthly_results</code></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Marca</td>
+    <td style="background-color: #ffffff">Ton
+  <tr>
+    <td style="background-color: #cccccc">Horário de Atualização</td>
+    <td style="background-color: #ffffff">21:18</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Descrição da Tabela</td>
+    <td style="background-color: #ffffff">Resultado do crescimento da base, engajamento transacional e receita por tier e mês</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Link Query</td>
+    <td style="background-color: #ffffff"><a
+    href="pay-gestao-negocio-scheduled-queries/link/payment_link_ton_tiered_monthly_results.sql">Query</a></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Índice</td>
+    <td style="background-color: #ffffff">
+      <ul>
+        <li><a href="#estrutura-da-tabela">🛢Estrutura da Tabela</a></li>
+        <li><a href="#exemplos-de-uso">👨‍💻Exemplos de Uso</a></li>
+        <li><a href="#fontes-utilizadas">📁Fontes Utilizadas</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### Estrutura da Tabela
+|Coluna | Descrição|
+|-----------|----------|
+|`link_cohort`| Data da primeira ativação no link de pagamento|
+|`ton_cohort`| Data da primeira ativação na adquirência|
+|`active_clients`| Quantidade total de clientes ativos (document)|
+|`new_active_clients`| Quantidade total de novas contas ativas (document)|
+|`churn_clients`| Quantidade total de contas que não transacionaram (document)|
+|`reactivated_clients`| Quantidade total das contas que passaram por um periodo de churn e voltaram a transacionar (document)|
+|`new_active_clients_tpv`| Volume total do tpv das novas contas ativas|
+|`churned_tpv`| Volume total do tpv das contas churn|
+|`reactivated_tpv`| Volume total do tpv das contas reativadas|
+|`transactions`| Volume total de transações|
+|`prepaid_tpv`| Volume total de tpv antecipado|
+|`tpv`| Volume total de transações processadas|
+|`cost_of_funding`| Volume total de custo de funding |
+|`net_mdr_revenue`| Volume total da receita net mdr (parte que fica para adquirente) |
+|`transactional_revenue`| Volume total da receita de transações|
+|`prepayment_revenue`| Volume total da receita rav (recebimento antecipado das vendas)|
+|`net_cof_revenue`| Volume total de receita liquida netmdr + receita liquida de rav - cof|
+
+### Exemplos de Uso
+Analisar a base ativa e a receita gerada
+``` sql
+  SELECT
+    DATE_TRUNC(reference_month, MONTH) AS month,
+    SUM(active_clients) AS active_clients,
+    SUM(receita_net_cof) AS revenue_net_cof
+  FROM `dataplatform-prd.payments_analytics.payment_ton_stone_tiered_monthly_results`
+  WHERE reference_month >= '2023-01-01' AND reference_month <= '2024-12-31' 
+  GROUP BY 1
+  ORDER BY 1
+```
+### Fontes Utilizadas
+1. `dataplatform-prd.ton_analytics.dim_client`
+2. `dataplatform-prd.ton_analytics.base_tpv_card_by_day`
+3. `dataplatform-prd.budget_facastone.db_tiers_ton_document`
+4. `dataplatform-prd.ton_analytics.base_cof_card_by_day`
+5. `dataplatform-prd.budget_facastone.db_tiers_ton_document` 
