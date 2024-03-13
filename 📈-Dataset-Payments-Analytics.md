@@ -170,4 +170,83 @@ Analisar a base ativa e a receita gerada
   ORDER BY 1
 ```
 ### Fontes Utilizadas
-1. `dataplatform-prd.banking_analytics.banking_kpis` 
+1. `dataplatform-prd.banking_analytics.banking_kpis`
+
+### Link
+<table>
+  <tr>
+    <td style="background-color: #cccccc">Nome da Tabela</td>
+    <td style="background-color:#ffffff"><code>payment_link_stone_tiered_monthly_results</code></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Marca</td>
+    <td style="background-color: #ffffff">Stone</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Horário de Atualização</td>
+    <td style="background-color: #ffffff">18:02</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Descrição da Tabela</td>
+    <td style="background-color: #ffffff">Resultado do crescimento da base, engajamento transacional e receita por tier e mês</td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Link Query</td>
+    <td style="background-color: #ffffff"><a
+    href="pay-gestao-negocio-scheduled-queries/link/payment_link_stone_tiered_monthly_results.sql">Query</a></td>
+  </tr>
+  <tr>
+    <td style="background-color: #cccccc">Índice</td>
+    <td style="background-color: #ffffff">
+      <ul>
+        <li><a href="#estrutura-da-tabela">🛢Estrutura da Tabela</a></li>
+        <li><a href="#exemplos-de-uso">👨‍💻Exemplos de Uso</a></li>
+        <li><a href="#fontes-utilizadas">📁Fontes Utilizadas</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### Estrutura da Tabela
+|Coluna | Descrição|
+|-----------|----------|
+|`link_cohort`| Data da primeira ativação no link de pagamento|
+|`stone_cohort`| Data da primeira ativação na adquirência|
+|`active_clients`| Quantidade total de clientes ativos (document)|
+|`new_active_clients`| Quantidade total de novas contas ativas (document)|
+|`churn_clients`| Quantidade total de contas que não transacionaram (document)|
+|`reactivated_clients`| Quantidade total das contas que passaram por um periodo de churn e voltaram a transacionar (document)|
+|`new_active_clients_tpv`| Volume total do tpv das novas contas ativas|
+|`churned_tpv`| Volume total do tpv das contas churn|
+|`tpv`| Volume total do tpv das contas reativadas|
+|`reactivated_tpv`| Volume total do tpv das contas reativadas|
+|`tpv`| Volume total de transações processadas|
+|`receita_netmdr`| Volume total da receita net mdr (parte que fica para adquirente) |
+|`receita_liquida_netmdr`|Volume total da receita net mdr (parte que fica para adquirente) descontando imposto|
+|`prepayment_active_clients`| Volume de clientes ativos que o gross_value > 0|
+|`receita_bruta_rav`| Volume total da receita rav (recebimento antecipado das vendas)|
+|`receita_liquida_rav`| Volume total da receita rav (recebimento antecipado das vendas) descontando imposto|
+|`receita_liquida_transacional`| Volume total da receita liquida netmdr + receita liquida rav|
+|`cof`| Volume total de custo de funding |
+|`receita_net_cof`| Volume total de receita liquida netmdr + receita liquida de rav - cof|
+
+### Exemplos de Uso
+Analisar a base ativa e a receita gerada
+``` sql
+  SELECT
+    DATE_TRUNC(reference_month, MONTH) AS month,
+    SUM(active_clients) AS active_clients,
+    SUM(receita_net_cof) AS revenue_net_cof
+  FROM `dataplatform-prd.payments_analytics.payment_link_stone_tiered_monthly_results`
+  WHERE reference_month >= '2023-01-01' AND reference_month <= '2024-12-31' 
+  GROUP BY 1
+  ORDER BY 1
+```
+### Fontes Utilizadas
+1. `dataplatform-prd.payments_analytics.dim_payment_link_client`
+2. `dataplatform-prd.client_affiliation_open.vw_merchant_receivable_advance_configuration`
+3. `dataplatform-treated-prod.cross_company.payments_cards__tpv`
+4. `dataplatform-treated-prod.stonedw_legacy.dim_affiliation`
+5. `dataplatform-treated-prod.client_segmentation.db_tier_stone_ton` 
+6. `dataplatform-prd.fin_controllership.vw_invoice`
+7. `dataplatform-treated-prod.stonedwv0__dbo.fact_rav` 
